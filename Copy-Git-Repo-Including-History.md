@@ -11,8 +11,8 @@ Assumptions:
 
 4.  ruby is installed on the server
 
-+
-+Usage:
+
+Usage:
 
 copyrepo -u <url> -p <project> -r <repo> -nu <newurl> -np <newproject> -nr <newrepo>
 
@@ -20,22 +20,22 @@ ex: copyrepo -u git@mygit.com -p zeroglitch -r superduper -nu git@newgitserver.c
 
 
 copy script:
-+
-+#!/bin/bash
+
+#!/bin/bash
 
 
 while [[ $# > 1 ]]
 
 do
 
-key=""
+key="$1"
 
 
 case $key in
 
     -p|--project)
 
-    PROJECT=""
+    PROJECT="$2"
 
     shift
 
@@ -43,7 +43,7 @@ case $key in
 
     -r|--repo)
 
-    REPO=""
+    REPO="$2"
 
     shift
 
@@ -51,7 +51,7 @@ case $key in
 
     -np|--newproject)
 
-    NEPROJECT=""
+    NEPROJECT="$2"
 
     shift
 
@@ -59,7 +59,7 @@ case $key in
 
     -nr|--newrepo)
 
-    NEWREPO=""
+    NEWREPO="$2"
 
     shift
 
@@ -67,7 +67,7 @@ case $key in
 
     -u |--url)
 
-    URL=""
+    URL="$2"
 
     shift
 
@@ -75,7 +75,7 @@ case $key in
 
     -nu |--newurl)
 
-    NEWURL=""
+    NEWURL="$2"
 
     shift
 
@@ -112,9 +112,9 @@ chmod 755 moverepo.rb
 
 
 Moverepo.rb
-+
 
-+#!/usr/bin/ruby 
+```
+#!/usr/bin/ruby 
 
 
 # url, project, repo
@@ -157,3 +157,4 @@ puts `git push --all origin`
 
 puts `git push --tags origin`
 
+```
